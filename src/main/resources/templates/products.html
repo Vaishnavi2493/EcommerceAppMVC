@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>All Products</title>
+<script type="text/javascript">
+
+function deleteConfirm()
+{
+	return confirm("Are You sure? Want To Delete It")
+}
+
+</script>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    /* Optional: color for Name column */
+    td.name-column {
+        color: #007bff; 
+        font-weight: 500;
+    }
+
+    /* Action column fixed width */
+    th.action-col, td.action-col {
+        width: 140px;
+        white-space: nowrap; /* buttons ek line madhe rahil */
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <!-- Success Message -->
+    <div th:if="${msg}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${msg}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <a th:href="@{/}" class="btn btn-danger mb-3">Add New Product +</a>
+    <h2 class="mb-4 text-center">All Products</h2>
+    
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th class="action-col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="product : ${products}">
+                    <td th:text="${product.id}"></td>
+                    <td th:text="${product.name}" class="name-column"></td>
+                    <td th:text="${product.price}"></td>
+                    <td th:text="${product.category}"></td>
+                    <td th:text="${product.qty}"></td>
+                    
+                    <td class="action-col">
+                        <a th:href="@{/update?(id=${product.id})}" class="btn btn-info btn-sm me-1" >Update</a>
+                        <a class="btn btn-danger btn-sm" th:href="@{/delete?(id=${product.id})}" onclick="return deleteConfirm()">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+<div class="d-flex justify-content-center mt-3">
+
+<ul class="pagination">
+
+<li class="page-item me-2" th:if="${currentpage>0}">
+<a class="page-link" th:href="@{/products(page=${currentpage-1})}">
+Previous
+</a>
+</li>
+
+<li class="page-item" th:if="${currentpage<totalpages-1}">
+<a class="page-link" th:href="@{/products(page=${currentpage+1})}">
+Next
+</a>
+</li>
+
+</ul>
+
+</div>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
